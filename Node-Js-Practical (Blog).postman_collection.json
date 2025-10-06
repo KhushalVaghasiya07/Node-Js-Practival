@@ -1,0 +1,351 @@
+{
+	"info": {
+		"_postman_id": "c46aec49-9133-4705-b15d-8d6dbacf679a",
+		"name": "Node-Js-Practical (Blog)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48747106"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "firstname",
+									"value": "Khushal",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "Vaghasiya",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								},
+								{
+									"key": "profilePic",
+									"type": "file",
+									"src": "c:\\Users\\HP\\OneDrive\\Hình ảnh\\Picture1.jpg"
+								},
+								{
+									"key": "email",
+									"value": "khushalvaghasiya0@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "12345",
+									"type": "text"
+								},
+								{
+									"key": "contactNum",
+									"value": "9023202745",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "localhost:8001/api/auth/registerUser",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"auth",
+								"registerUser"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "khushalvaghasiya0@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "12345",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "localhost:8001/api/auth/loginUser",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"auth",
+								"loginUser"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog Routes",
+			"item": [
+				{
+					"name": "Blog Add",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGUzOGMxYjExNTJlMDIwMmJhYThkZGUiLCJpYXQiOjE3NTk3NDQ2ODV9.sgIxj_KMjNF50r5JABGbWtKGFJdJJuIUyHKizg3DQdA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "The Rise of AI in Everyday Life",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "Artificial Intelligence is transforming the way we live and work. From smart assistants to self-driving cars, AI is everywhere. In this blog, we explore how AI is changing different industries and what the future holds.",
+									"type": "text"
+								},
+								{
+									"key": "catagory",
+									"value": "Technology",
+									"type": "text"
+								},
+								{
+									"key": "blogImage",
+									"type": "file",
+									"src": "c:\\Users\\HP\\OneDrive\\Hình ảnh\\313936.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "localhost:8001/api/blog/addBlog",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"blog",
+								"addBlog"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Blog Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGUzOGMxYjExNTJlMDIwMmJhYThkZGUiLCJpYXQiOjE3NTk3NDYzNTN9.M108K20AWsGBZ_ElQxemqj2DV3SEeIc-ny87VF8cTXw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8001/api/blog/deleteBlog/68e39db179f46385f982f380",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"blog",
+								"deleteBlog",
+								"68e39db179f46385f982f380"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Blog Edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGUzOGMxYjExNTJlMDIwMmJhYThkZGUiLCJpYXQiOjE3NTk3NDg2NDF9.ddpHApXjopa8e6AwMC7aZoRO7bBWXhejAOlaZGM0i_I",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "khushal",
+									"type": "text"
+								},
+								{
+									"key": "content",
+									"value": "youtuber",
+									"type": "text"
+								},
+								{
+									"key": "catagory",
+									"value": "Technology",
+									"type": "text"
+								},
+								{
+									"key": "blogImage",
+									"type": "file",
+									"src": "c:\\Users\\HP\\OneDrive\\Hình ảnh\\313936.jpg"
+								},
+								{
+									"key": "author",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "User Profile delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGUzOGMxYjExNTJlMDIwMmJhYThkZGUiLCJpYXQiOjE3NTk3NTAxMDF9.JgBTBlI4uB9hko2sQTNfrK6o0D-8Gt4J4X6WQ6o5SPw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "localhost:8001/api/user/userDelete/68e38c1b1152e0202baa8dde",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"user",
+								"userDelete",
+								"68e38c1b1152e0202baa8dde"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OGUzOGMxYjExNTJlMDIwMmJhYThkZGUiLCJpYXQiOjE3NTk3NTA2Nzl9.sJ_h1RyHYoz0u2oNGR92l0ypBwhkfmqSqOdGWCZ2hg4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "firstname",
+									"value": "vishal",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "solanki",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "Male",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "localhost:8001/api/user/updateUser/68e38c1b1152e0202baa8dde",
+							"host": [
+								"localhost"
+							],
+							"port": "8001",
+							"path": [
+								"api",
+								"user",
+								"updateUser",
+								"68e38c1b1152e0202baa8dde"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Password Change",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
